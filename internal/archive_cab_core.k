@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_cab_core;
 
 import std;
 
