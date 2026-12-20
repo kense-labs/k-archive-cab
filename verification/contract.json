@@ -1,0 +1,8 @@
+{
+  "scope": "Microsoft CAB (MSCF) 安装柜头解析器，校验 MSCF 魔数、版本 1.3、文件计数、安全文件名及解压大小预算。",
+  "domain": "覆盖魔数、CAB 版本、文件数、路径穿越与解压上限共 32 组样本。",
+  "mutant": [
+    "if cfiles == 0 || cfiles > 64 {",
+    "if cfiles < 0 || cfiles > 64 {"
+  ]
+}
