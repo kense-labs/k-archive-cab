@@ -9,7 +9,7 @@ struct CabInfo {
     files:    i64 = 0,
 }
 
-fn cab_diagnostic(rc: i64) -> const u8[:] {
+inline fn cab_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_cab_magic"; }
     if rc == 2 { return "unsupported_cab_version"; }
@@ -17,7 +17,7 @@ fn cab_diagnostic(rc: i64) -> const u8[:] {
     return "size_or_budget_exceeded";
 }
 
-fn unpack_cab(buf: const u8[:], max_bytes: i64, out: CabInfo&) -> i64 {
+inline fn unpack_cab(buf: const u8[:], max_bytes: i64, out: CabInfo&) -> i64 {
     out = CabInfo { .. };
     if buf.len < 36 || !starts_with(buf, "MSCF") {
         return 1;
