@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-Microsoft CAB (MSCF) 安装柜头解析器，校验 MSCF 魔数、版本 1.3、文件计数、安全文件名及解压大小预算。
+Microsoft CAB (MSCF) 安装柜头编解码与校验器（支持 `unpack_cab`、`encode_header`、`validate_cab`、`cab_flags`、`is_cab`），校验与生成 MSCF 魔数、版本 1.3、文件计数与解压大小预算。
 
 ## Architecture
 

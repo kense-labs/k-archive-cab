@@ -2,6 +2,17 @@
 
 All notable changes to `k-archive-cab` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `is_cab` to check the 4-byte `MSCF` magic and minimum 36-byte header length.
+- `encode_header` to serialize a 36-byte CAB v1.3 header.
+- `validate_cab` to validate a CAB header against a byte budget.
+- `cab_flags` to read the 16-bit flags field.
+
+### Changed
+- Replaced `starts_with` with direct magic byte checks in `unpack_cab`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

@@ -35,4 +35,15 @@ fn main() {
             }
         }
     }
+    var enc: u8[40] = [0; 40];
+    let c_in = archive_cab::CabInfo { cab_size: 40, folders: 2, files: 5 };
+    let erc = archive_cab::encode_header(c_in, enc);
+    enc[30] = 4;
+    let vrc = archive_cab::validate_cab(enc, 64);
+    var dec = archive_cab::CabInfo { .. };
+    let urc = archive_cab::unpack_cab(enc, 64, dec);
+    let rt_ok = erc == 0 && vrc == 0 && urc == 0 &&
+                archive_cab::is_cab(enc) && archive_cab::cab_flags(enc) == 4 &&
+                dec.cab_size == 40 && dec.folders == 2 && dec.files == 5;
+    law(idx, true, erc == 0 && urc == 0, rt_ok);
 }

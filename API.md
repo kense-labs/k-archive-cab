@@ -3,8 +3,12 @@
 建议导入名为 `archive_cab`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-unpack_cab(input, options) -> Result
-cab_diagnostic(error) -> Diagnostic
+unpack_cab(buf: const u8[:], max_bytes: i64, out: CabInfo&) -> i64
+encode_header(info: CabInfo, out: u8[:]) -> i64
+validate_cab(buf: const u8[:], max_bytes: i64) -> i64
+cab_flags(buf: const u8[:]) -> i64
+is_cab(buf: const u8[:]) -> bool
+cab_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -28,5 +28,16 @@ fn main() {
     hdr[26] = 1;
     assert(archive_cab::unpack_cab(hdr, 10, info) == 4);
     assert(archive_cab::cab_diagnostic(4) == "size_or_budget_exceeded");
+
+    // is_cab, encode_header, validate_cab, cab_flags
+    assert(archive_cab::is_cab(hdr) && !archive_cab::is_cab("bad"));
+    var enc: u8[40] = [0; 40];
+    let c_in = archive_cab::CabInfo { cab_size: 40, folders: 2, files: 5 };
+    assert(archive_cab::encode_header(c_in, enc) == 0);
+    enc[30] = 4;
+    assert(archive_cab::validate_cab(enc, 64) == 0);
+    assert(archive_cab::cab_flags(enc) == 4);
+    assert(archive_cab::unpack_cab(enc, 64, info) == 0);
+    assert(info.cab_size == 40 && info.folders == 2 && info.files == 5);
     print("E2E OK");
 }

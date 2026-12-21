@@ -6,6 +6,18 @@ inline fn read_le16(b: const u8[:], off: i64) -> i64 {
     return b[off] | ((b[off + 1] as i64) << 8);
 }
 
+inline fn write_le16(b: u8[:], off: i64, v: i64) {
+    b[off] = (v & 0xff) as! u8;
+    b[off + 1] = ((v >> 8) & 0xff) as! u8;
+}
+
+inline fn write_le32(b: u8[:], off: i64, v: i64) {
+    b[off] = (v & 0xff) as! u8;
+    b[off + 1] = ((v >> 8) & 0xff) as! u8;
+    b[off + 2] = ((v >> 16) & 0xff) as! u8;
+    b[off + 3] = ((v >> 24) & 0xff) as! u8;
+}
+
 inline fn read_le32(b: const u8[:], off: i64) -> i64 {
     return b[off]
         | ((b[off + 1] as i64) << 8)
