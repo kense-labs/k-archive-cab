@@ -2,7 +2,14 @@
   "scope": "Microsoft CAB (MSCF) 安装柜头解析器，校验 MSCF 魔数、版本 1.3、文件计数、安全文件名及解压大小预算。",
   "domain": "覆盖魔数、CAB 版本、文件数、路径穿越与解压上限共 32 组样本。",
   "mutant": [
-    "if cfiles == 0 || cfiles > 64 {",
-    "if cfiles < 0 || cfiles > 64 {"
-  ]
+    "    out.files = 0;\n    if !is_cab(buf) {\n        return 1;\n    }\n    let cb_cabinet = archive_cab_core::read_le32(buf, 8);\n    let ver_minor = buf[24] as i64;\n    let ver_major = buf[25] as i64;\n    if ver_major != 1 || ver_minor != 3 {\n        return 2;\n    }\n    let cfolders = archive_cab_core::read_le16(buf, 26);\n    let cfiles = archive_cab_core::read_le16(buf, 28);\n    if cfolders == 0 || cfolders > 16 || cfiles == 0 || cfiles > 64 {",
+    "    out.files = 0;\n    if !is_cab(buf) {\n        return 1;\n    }\n    let cb_cabinet = archive_cab_core::read_le32(buf, 8);\n    let ver_minor = buf[24] as i64;\n    let ver_major = buf[25] as i64;\n    if ver_major != 1 || ver_minor != 3 {\n        return 2;\n    }\n    let cfolders = archive_cab_core::read_le16(buf, 26);\n    let cfiles = archive_cab_core::read_le16(buf, 28);\n    if cfolders == 0 || cfolders > 16 || cfiles < 0 || cfiles > 64 {"
+  ],
+  "verifiedBounds": {
+    "full": 25,
+    "prefix": 24,
+    "previousFull": 24,
+    "previousSource": "53b862845e9fef9010e189833c592d0937c1b850",
+    "preservedRowsSha256": "9105da47b549f0eeeb6dfa030f0568f274820939dabe5f1e9c9374c296d0a957"
+  }
 }
